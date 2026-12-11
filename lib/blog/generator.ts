@@ -29,6 +29,13 @@ import type {
   BlogTopic,
 } from './types';
 
+type SourceRef = {
+  title: string;
+  url: string;
+  author?: string;
+  note?: string;
+};
+
 type GeneratedPayload = {
   title: string;
   excerpt: string;
@@ -40,6 +47,8 @@ type GeneratedPayload = {
     bullets?: string[];
     quote?: string;
   }[];
+  /** External pages cited for factual claims in the post body. */
+  sources?: SourceRef[];
   usedInspiration: boolean;
 };
 
@@ -67,7 +76,47 @@ function humanizePayload(payload: GeneratedPayload): GeneratedPayload {
       bullets: section.bullets?.map(plainCopy),
       quote: section.quote ? plainCopy(section.quote) : undefined,
     })),
+    sources: Array.isArray(payload.sources)
+      ? payload.sources
+          .filter((s) => s?.title && s?.url && /^https?:\/\//i.test(s.url))
+          .map((s) => ({
+            title: plainCopy(s.title),
+            url: s.url.trim(),
+            author: s.author ? plainCopy(s.author) : undefined,
+            note: s.note ? plainCopy(s.note) : undefined,
+          }))
+      : [],
   };
+}
+
+function dedupeSources(refs: BlogReference[]): BlogReference[] {
+  const seen = new Set<string>();
+  const out: BlogReference[] = [];
+  for (const ref of refs) {
+    const key = ref.url.trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(ref);
+  }
+  return out;
+}
+
+/** Pull markdown links from body text when the model forgot to list them in sources. */
+function sourcesFromBody(payload: GeneratedPayload): BlogReference[] {
+  const blob = payload.sections
+    .flatMap((s) => [...(s.paragraphs || []), ...(s.bullets || []), s.quote || ''])
+    .join('\n');
+  const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  const found: BlogReference[] = [];
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(blob)) !== null) {
+    found.push({
+      title: match[1].trim(),
+      url: match[2].trim(),
+      note: 'Cited in the article body.',
+    });
+  }
+  return found;
 }
 
 function estimateReadMinutes(blocks: BlogBlock[]): number {
@@ -250,6 +299,14 @@ Hard bans:
 - Always original wording.
 - Say "Rizz Assist" (two words), never "RizzAssist".
 
+Citations (required):
+- When you state a fact, statistic, study finding, established definition, or advice that comes from an outside authority, cite it in the same sentence with a markdown link: [Source Name](https://full-url).
+- Example: "Warm colors raise perceived approachability in first impressions, according to research summarized by the [APA](https://www.apa.org/)."
+- Prefer real, well-known public pages (APA, NIH, Mayo Clinic, CDC, peer-reviewed summaries, university pages, reputable style guides, Wikipedia for neutral definitions).
+- Do not invent URLs. If you are unsure of a real URL, rewrite as practical coaching advice without a fake source.
+- Everyday coaching tips and personal examples do not need a citation.
+- Also return a "sources" array listing every external page you linked (title, url, optional author/note). Aim for 3 to 8 sources on a typical post.
+
 Return ONLY valid JSON.`;
 
   const user = `Write one long, human-feeling blog post. Depth like a thorough Medium guide, not a tip list.
@@ -276,6 +333,8 @@ Requirements:
 - slug: kebab-case, unique, no dates, keyword-rich
 - readMinutes: integer estimate
 - usedInspiration: boolean
+- sources: array of { title, url, author?, note? } for every external page cited in the body
+- Cite factual claims inline with markdown links [Label](https://url) in paragraphs or bullets
 - Absolutely no em dashes or en dashes anywhere in the JSON strings
 - When partner backlinks are required, put markdown links inside paragraph strings, e.g. "Try the [eye shape detector on MakeUp Face Ai](https://makeupfaceai.com/tools/eye-shape-detector/)."
 
@@ -286,6 +345,9 @@ JSON shape:
   "slug": string,
   "readMinutes": number,
   "usedInspiration": boolean,
+  "sources": [
+    { "title": string, "url": string, "author": string | optional, "note": string | optional }
+  ],
   "sections": [
     {
       "heading": string,
@@ -444,7 +506,19 @@ export async function generateDailyBlog(options?: {
   const blocks = buildBlocks(payload, images, partnerLinks);
   const { author, references: baseRefs } = resolveAuthor(topic, payload.usedInspiration);
   const partnerRefs = partnerLinks ? partnerLinksToReferences(partnerLinks) : [];
-  const references = [...baseRefs, ...partnerRefs];
+  const listedSources: BlogReference[] = (payload.sources || []).map((s) => ({
+    title: s.title,
+    url: s.url,
+    author: s.author,
+    note: s.note || 'Cited for a factual claim in the article body.',
+  }));
+  const scrapedSources = sourcesFromBody(payload);
+  const references = dedupeSources([
+    ...baseRefs,
+    ...listedSources,
+    ...scrapedSources,
+    ...partnerRefs,
+  ]);
   const imageCredits = toImageCredits(images);
   const cover = images.find((i) => i.role === 'cover') || images[0];
 
