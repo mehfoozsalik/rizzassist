@@ -176,7 +176,7 @@ export default async function BlogPostPage({ params }: Props) {
           (post.imageCredits && post.imageCredits.length > 0) ? (
             <aside className="mt-12 rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-ink-800">
               <h2 className="text-sm font-semibold uppercase tracking-widest text-brand-600">
-                Credits &amp; references
+                Sources and citations
               </h2>
 
               {post.references && post.references.length > 0 ? (

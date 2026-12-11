@@ -36,7 +36,9 @@ async function loadEnvFiles() {
 async function main() {
   await loadEnvFiles();
   if (!blogger) {
-    console.log('Skipped: blogger is false in lib/tools/blogger.ts');
+    console.log(
+      'Paused: set blogger to true in lib/tools/blogger.ts to resume daily posts.'
+    );
     process.exit(0);
   }
   const force = process.argv.includes('--force');

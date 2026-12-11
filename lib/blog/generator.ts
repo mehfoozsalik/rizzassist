@@ -20,6 +20,15 @@ import {
   type GeneratedBlogIndex,
 } from './storage';
 import { blogger } from '@/lib/tools/blogger';
+import {
+  citationsToReferences,
+  extractCitationLinksFromText,
+  isHttpsUrl,
+  isPartnerBacklinkUrl,
+  mergeBlogReferences,
+  requireCitations,
+  type CitationInput,
+} from './citations';
 import { contentFromBlocks, plainCopy, plainHeading } from './plainCopy';
 import type {
   BlogBlock,
@@ -28,13 +37,6 @@ import type {
   BlogReference,
   BlogTopic,
 } from './types';
-
-type SourceRef = {
-  title: string;
-  url: string;
-  author?: string;
-  note?: string;
-};
 
 type GeneratedPayload = {
   title: string;
@@ -47,8 +49,10 @@ type GeneratedPayload = {
     bullets?: string[];
     quote?: string;
   }[];
-  /** External pages cited for factual claims in the post body. */
-  sources?: SourceRef[];
+  /** External pages cited for factual claims (3–6 required). */
+  citations?: CitationInput[];
+  /** @deprecated prefer citations */
+  sources?: CitationInput[];
   usedInspiration: boolean;
 };
 
@@ -66,6 +70,7 @@ export function humanizeText(input: string): string {
 }
 
 function humanizePayload(payload: GeneratedPayload): GeneratedPayload {
+  const rawCitations = payload.citations || payload.sources || [];
   return {
     ...payload,
     title: plainCopy(payload.title),
@@ -76,9 +81,9 @@ function humanizePayload(payload: GeneratedPayload): GeneratedPayload {
       bullets: section.bullets?.map(plainCopy),
       quote: section.quote ? plainCopy(section.quote) : undefined,
     })),
-    sources: Array.isArray(payload.sources)
-      ? payload.sources
-          .filter((s) => s?.title && s?.url && /^https?:\/\//i.test(s.url))
+    citations: Array.isArray(rawCitations)
+      ? rawCitations
+          .filter((s) => s?.title && s?.url && isHttpsUrl(s.url))
           .map((s) => ({
             title: plainCopy(s.title),
             url: s.url.trim(),
@@ -89,34 +94,12 @@ function humanizePayload(payload: GeneratedPayload): GeneratedPayload {
   };
 }
 
-function dedupeSources(refs: BlogReference[]): BlogReference[] {
-  const seen = new Set<string>();
-  const out: BlogReference[] = [];
-  for (const ref of refs) {
-    const key = ref.url.trim().toLowerCase();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push(ref);
-  }
-  return out;
-}
-
-/** Pull markdown links from body text when the model forgot to list them in sources. */
-function sourcesFromBody(payload: GeneratedPayload): BlogReference[] {
-  const blob = payload.sections
-    .flatMap((s) => [...(s.paragraphs || []), ...(s.bullets || []), s.quote || ''])
-    .join('\n');
-  const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
-  const found: BlogReference[] = [];
-  let match: RegExpExecArray | null;
-  while ((match = re.exec(blob)) !== null) {
-    found.push({
-      title: match[1].trim(),
-      url: match[2].trim(),
-      note: 'Cited in the article body.',
-    });
-  }
-  return found;
+function bodyTextsFromPayload(payload: GeneratedPayload): string[] {
+  return payload.sections.flatMap((s) => [
+    ...(s.paragraphs || []),
+    ...(s.bullets || []),
+    ...(s.quote ? [s.quote] : []),
+  ]);
 }
 
 function estimateReadMinutes(blocks: BlogBlock[]): number {
@@ -300,12 +283,12 @@ Hard bans:
 - Say "Rizz Assist" (two words), never "RizzAssist".
 
 Citations (required):
-- When you state a fact, statistic, study finding, established definition, or advice that comes from an outside authority, cite it in the same sentence with a markdown link: [Source Name](https://full-url).
-- Example: "Warm colors raise perceived approachability in first impressions, according to research summarized by the [APA](https://www.apa.org/)."
-- Prefer real, well-known public pages (APA, NIH, Mayo Clinic, CDC, peer-reviewed summaries, university pages, reputable style guides, Wikipedia for neutral definitions).
-- Do not invent URLs. If you are unsure of a real URL, rewrite as practical coaching advice without a fake source.
-- Everyday coaching tips and personal examples do not need a citation.
-- Also return a "sources" array listing every external page you linked (title, url, optional author/note). Aim for 3 to 8 sources on a typical post.
+1. Include 3 to 6 real sources in a top-level "citations" array: { title, url, author?, note? }.
+2. Prefer reputable public pages (APA, NIH, Mayo Clinic, university pages, style guides, Wikipedia for neutral definitions). Use full https URLs.
+3. Do not invent URLs. If unsure, rewrite as practical coaching advice without a fake source.
+4. When you state a non-obvious fact (study finding, definition, "experts say"), add an inline Markdown link: [source name](https://...).
+5. Everyday coaching tips do not need a link on every sentence.
+6. Partner MakeUp Face Ai links are separate and must not replace citations.
 
 Return ONLY valid JSON.`;
 
@@ -333,7 +316,7 @@ Requirements:
 - slug: kebab-case, unique, no dates, keyword-rich
 - readMinutes: integer estimate
 - usedInspiration: boolean
-- sources: array of { title, url, author?, note? } for every external page cited in the body
+- citations: 3 to 6 items { title, url, author?, note? } with real https URLs
 - Cite factual claims inline with markdown links [Label](https://url) in paragraphs or bullets
 - Absolutely no em dashes or en dashes anywhere in the JSON strings
 - When partner backlinks are required, put markdown links inside paragraph strings, e.g. "Try the [eye shape detector on MakeUp Face Ai](https://makeupfaceai.com/tools/eye-shape-detector/)."
@@ -345,8 +328,8 @@ JSON shape:
   "slug": string,
   "readMinutes": number,
   "usedInspiration": boolean,
-  "sources": [
-    { "title": string, "url": string, "author": string | optional, "note": string | optional }
+  "citations": [
+    { "title": string, "url": "https://...", "author": string | optional, "note": string | optional }
   ],
   "sections": [
     {
@@ -373,6 +356,10 @@ JSON shape:
   const cleaned = humanizePayload(parsed);
   cleaned.slug = slugify(cleaned.slug || cleaned.title);
   cleaned.usedInspiration = Boolean(cleaned.usedInspiration);
+  cleaned.citations = requireCitations({
+    citations: cleaned.citations || cleaned.sources,
+    bodyTexts: bodyTextsFromPayload(cleaned),
+  });
   return cleaned;
 }
 
@@ -506,19 +493,26 @@ export async function generateDailyBlog(options?: {
   const blocks = buildBlocks(payload, images, partnerLinks);
   const { author, references: baseRefs } = resolveAuthor(topic, payload.usedInspiration);
   const partnerRefs = partnerLinks ? partnerLinksToReferences(partnerLinks) : [];
-  const listedSources: BlogReference[] = (payload.sources || []).map((s) => ({
-    title: s.title,
-    url: s.url,
-    author: s.author,
-    note: s.note || 'Cited for a factual claim in the article body.',
-  }));
-  const scrapedSources = sourcesFromBody(payload);
-  const references = dedupeSources([
-    ...baseRefs,
-    ...listedSources,
-    ...scrapedSources,
-    ...partnerRefs,
-  ]);
+  const bodyTexts = bodyTextsFromPayload(payload);
+  const citations = requireCitations({
+    citations: payload.citations || payload.sources,
+    bodyTexts,
+  });
+  const citationRefs = citationsToReferences(citations);
+  const bodyLinkRefs = extractCitationLinksFromText(bodyTexts)
+    .filter((l) => isHttpsUrl(l.url) && !isPartnerBacklinkUrl(l.url))
+    .map((l) => ({
+      title: l.title,
+      url: l.url,
+      note: 'Linked in the article where this claim appears.',
+    }));
+  // Citations first; partner MakeUp Face Ai refs stay separate and never replace them.
+  const references = mergeBlogReferences(
+    citationRefs,
+    bodyLinkRefs,
+    baseRefs,
+    partnerRefs
+  );
   const imageCredits = toImageCredits(images);
   const cover = images.find((i) => i.role === 'cover') || images[0];
 

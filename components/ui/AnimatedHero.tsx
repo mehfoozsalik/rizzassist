@@ -40,16 +40,14 @@ export function AnimatedHero() {
             id="hero-heading"
             className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
           >
-            Your look is talking.{" "}
-            <span className="gold-text">
-              Make sure it says the right thing.
-            </span>
+            Find Your Face Shape.{" "}
+            <span className="gold-text">Get Lines That Land.</span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-white/70 sm:text-lg lg:mx-0">
-            Drop a clear selfie. You get straight talk on fit, grooming, and
-            vibe, plus openers that sound like you, not a script someone stole
-            from a group chat.
+            Upload a selfie for face shape detection and hairstyle tips, then
+            get personalized pickup lines built from your quiz answers. No
+            group-chat scripts.
           </p>
 
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
