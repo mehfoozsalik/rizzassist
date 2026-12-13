@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/config";
 import { WebAppSchema } from "@/components/seo/SchemaMarkup";
 import { GoogleAnalytics } from "@/components/ui/GoogleAnalytics";
+import { GoogleAdSense } from "@/components/ui/GoogleAdSense";
 import { AppToaster } from "@/components/ui/AppToaster";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
@@ -127,6 +128,7 @@ export default function RootLayout({
           <AppToaster />
           {children}
           <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+          <GoogleAdSense />
           <InstallPrompt />
         </ThemeProvider>
       </body>
