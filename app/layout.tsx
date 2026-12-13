@@ -4,7 +4,6 @@ import { Inter } from "next/font/google";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/config";
 import { WebAppSchema } from "@/components/seo/SchemaMarkup";
 import { GoogleAnalytics } from "@/components/ui/GoogleAnalytics";
-import { GoogleAdSense } from "@/components/ui/GoogleAdSense";
 import { AppToaster } from "@/components/ui/AppToaster";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
@@ -106,6 +105,8 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "ai-content": "https://rizzassistgo.com/ai.txt",
     "llms-txt": "https://rizzassistgo.com/llms.txt",
+    // AdSense site verification (appears in SSR <head> for crawlers)
+    "google-adsense-account": "ca-pub-6991236809353624",
   },
 };
 
@@ -116,7 +117,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <meta name="apple-mobile-web-app-title" content="Rizz Assist" />
+      <head>
+        <meta name="apple-mobile-web-app-title" content="Rizz Assist" />
+        {/* Raw tag in SSR HTML — AdSense crawler does not see next/script client injects */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6991236809353624"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen bg-cream-50 text-gray-900 antialiased dark:bg-ink-900 dark:text-white">
         <ThemeProvider
           attribute="class"
@@ -128,7 +137,6 @@ export default function RootLayout({
           <AppToaster />
           {children}
           <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
-          <GoogleAdSense />
           <InstallPrompt />
         </ThemeProvider>
       </body>
