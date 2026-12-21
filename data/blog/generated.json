@@ -1,6 +1,369 @@
 {
   "posts": [
     {
+      "slug": "photo-setup-face-eye-ai-tools",
+      "title": "Photo Setup Guide for Face and Eye AI Tools",
+      "excerpt": "Better photos mean better advice from face shape and eye AI tools. Learn lighting, angle, hair, expression, and resolution tips to get cleaner results.",
+      "category": "How-to",
+      "date": "2026-12-21",
+      "readMinutes": 10,
+      "content": [
+        "Why your photo setup matters more than the tool",
+        "Here's the short answer: the quality of the advice you get from any face or eye AI tool depends heavily on the photo you feed it. A clean, well-lit, front-facing shot with neutral expression gives detectors a clear read on your face shape, eye spacing, and proportions. A blurry, shadowed, tilted selfie gives them guesswork.",
+        "Think of it like this. If you asked a friend to describe your face shape while you were backlit in a dark room, they'd squint and guess. The same thing happens with AI. The tool isn't broken. The input is. Fix the photo and the output gets noticeably sharper, If you are using a face shape detector, a virtual makeup try-on, or an eye shape analyzer.",
+        "The good news is that you don't need a studio. You need a window, a plain wall, a steady hand, and about two minutes of setup. This guide walks through lighting, angle, hair, expression, and resolution so your photos work as hard as they can for you.",
+        "Lighting: Face the light, not the ceiling",
+        "Lighting is the single biggest lever. Soft, even light across your face lets the tool see your actual features instead of shadows. Hard light from above carves dark hollows under your brow and nose. Backlight turns you into a silhouette. Side light splits your face in half.",
+        "The simplest fix is a window during daytime. Stand facing the window, about an arm's length back, with the light hitting both cheeks evenly. If you're shooting at night, a ring light or even a lamp with a white sheet taped over it (to soften the beam) works. Avoid overhead bathroom lighting, which is flattering in person and terrible on camera.",
+        "Watch the color temperature too. Warm yellow bulbs push skin tones orange, and cool fluorescent light pushes them blue. Either one throws off color-based analysis. Daylight or a neutral white bulb gives the most accurate read. [Color temperature](https://en.wikipedia.org/wiki/Color_temperature) is the technical term for this, and it's why your face looks different under different lamps.",
+        "Angle: Straight on, eye level, camera steady",
+        "Face shape and eye detection tools work best with a straight-on shot. That means the camera lens is roughly at eye level and pointed directly at you, not up from below or down from above. A high angle makes your forehead look bigger and your jaw smaller. A low angle does the opposite. Neither is a true read.",
+        "Hold the camera (or prop your phone) at eye level. If you're using a phone, prop it against a stack of books or use a stand. A slightly tilted head is fine for a profile shot, but for face shape detection, keep your head level and look straight into the lens. [Photography composition basics](https://en.wikipedia.org/wiki/Photography) apply here: the simpler the framing, the cleaner the data.",
+        "Keep the phone steady. Blur from hand shake softens edges and makes eye spacing harder to measure. If you have a timer, use it. If you don't, brace your elbows on a table. A steady shot beats a fancy one.",
+        "Hair: Pull it back so the tool can see your face",
+        "Hair frames your face, which is great for style but bad for detection. If your hair covers your forehead, temples, or jawline, the tool can't measure those areas. It will either guess or give you a shape that doesn't match what's actually there.",
+        "For face shape detection, pull your hair back completely. A headband, a clip, or a quick ponytail works. You don't need to style it. You just need to expose your hairline, temples, cheekbones, and jaw. If you have bangs, pin them back for the shot. You can always put them back after.",
+        "For eye shape analysis, make sure no strands fall across your eyes or brow. Glasses are another consideration: clear frames are usually fine but thick or reflective lenses can obscure eye shape. If you wear glasses daily, take one shot with them and one without, then compare which gives you a more accurate read.",
+        "Expression: Neutral face, relaxed eyes, mouth closed",
+        "A neutral expression is the default for most face and eye tools. That means a relaxed face, mouth closed, eyes open and looking straight ahead. No big smile, no squint, no raised eyebrows. A smile changes your cheek shape and eye crease. Raised brows change the apparent height of your forehead. The tool wants your resting face.",
+        "That said, a completely blank stare can look tense. Aim for relaxed, not frozen. Let your jaw hang loose, soften your eyes, and breathe out before you take the shot. [Facial expression](https://en.wikipedia.org/wiki/Facial_expression) research shows that even small muscle changes alter how a face is perceived, so keeping things neutral helps the tool see the structure underneath.",
+        "If you're using a tool that gives style or makeup recommendations, you might also take one smiling shot for comparison. But start with neutral. It's the baseline.",
+        "Resolution: Sharp, well-lit, and not too zoomed in",
+        "Resolution matters more than people think. A low-res photo blurs edges, and edge detection is exactly what face shape and eye tools rely on. You don't need a DSLR. A modern phone camera at normal zoom is plenty. But avoid zooming in digitally, which softens detail. Get closer to the camera instead.",
+        "[Image resolution](https://en.wikipedia.org/wiki/Image_resolution) affects how much detail an algorithm can extract. A 12-megapixel phone photo is more than enough. What kills quality is compression from messaging apps or screenshots of screenshots. Send the original file, not a compressed copy.",
+        "Frame your face so it fills about 60 to 70 percent of the image. Too far away and your face is a small cluster of pixels. Too close and you risk lens distortion (wide-angle selfie cameras bend features near the edges). A little distance plus a slight crop beats a close-up every time.",
+        "How to check yourself: A five-minute practice routine",
+        "Here's a simple routine you can run right now. It takes about five minutes and will show you exactly how much your setup changes the output.",
+        "Step 1: Find a window with soft daylight. Stand facing it. Step 2: Pull your hair back and put your phone at eye level against a stack of books. Step 3: Take a neutral shot with a timer. Step 4: Take a second shot with overhead light and your hair down. Step 5: Run both through a face shape detector and compare the results.",
+        "Common mistakes and quick fixes",
+        "Even with good intentions, a few mistakes show up again and again. Here are the most common ones and how to fix them fast.",
+        "Backlighting is the classic. You sit with a window behind you and your face goes dark. Fix: turn around and face the window. Overhead lighting is the next. Bathroom lights cast shadows under your eyes and nose. Fix: use a lamp at face level or wait for daylight. Hair in the way is another. Fix: clip it back, even if it feels awkward. It's temporary.",
+        "Putting it together: A clean photo for cleaner advice",
+        "Once you have a good photo, the tools get more useful. A face shape detector can tell you If you are oval, round, square, heart, or diamond, and that shapes your hairstyle, glasses, and even collar choices. Eye shape tools help with makeup placement and expression coaching. But none of that works if the photo is off.",
+        "If you want to see how a clean photo changes your results, try the [face shape detector on Rizz Assist](https://rizzassistgo.com/face-shape-detector). Upload a neutral, well-lit, front-facing shot and see what it tells you. Then compare it to an old selfie. The difference is usually obvious.",
+        "For makeup-specific analysis and try-ons, you can also run the same photo through a [MakeUp Face Ai photo analysis](https://makeupfaceai.com/analyze/) to get color and feature feedback. Their [virtual makeup try-on](https://makeupfaceai.com/try-on/) works best with the same clean setup, and their [MakeUp Face Ai beauty guides](https://makeupfaceai.com/blog/) cover more on lighting and angles if you want to go deeper. Photos stay in your browser for their analyze and try-on flows, which is a nice privacy touch.",
+        "Your action plan for better AI results",
+        "Here's what to do next. First, set up a simple photo spot: a window, a plain wall, and a way to prop your phone at eye level. Second, take one neutral, well-lit, hair-back shot and save it as your default. Third, run it through a face shape detector and an eye tool to get your baseline. Fourth, keep that photo handy for future try-ons and style checks.",
+        "The payoff is simple: better input means better advice. You'll get face shape reads that match what you see in the mirror, eye shape guidance that actually fits, and style suggestions that don't feel random. It takes five minutes to set up and saves you from guessing every time you use a tool.",
+        "Ready to test it? Grab that clean photo and run it through the [face shape detector](https://rizzassistgo.com/face-shape-detector) on Rizz Assist. See what a good setup does for your results."
+      ],
+      "author": "Rizz Assist",
+      "coverImage": "https://images.unsplash.com/photo-1701281481901-2ee13dc633f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA2NTU5fDB8MXxzZWFyY2h8MTF8fFdvbWFuJTIwZnJvbnQlMjBmYWNpbmclMjB3aW5kb3clMjBsaWdodCUyMHBvcnRyYWl0fGVufDF8MHx8fDE3OTc4NzM4MDh8MA&ixlib=rb-4.1.0&q=80&w=1080&w=1400&q=80",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Why your photo setup matters more than the tool"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here's the short answer: the quality of the advice you get from any face or eye AI tool depends heavily on the photo you feed it. A clean, well-lit, front-facing shot with neutral expression gives detectors a clear read on your face shape, eye spacing, and proportions. A blurry, shadowed, tilted selfie gives them guesswork."
+        },
+        {
+          "type": "paragraph",
+          "text": "Think of it like this. If you asked a friend to describe your face shape while you were backlit in a dark room, they'd squint and guess. The same thing happens with AI. The tool isn't broken. The input is. Fix the photo and the output gets noticeably sharper, If you are using a face shape detector, a virtual makeup try-on, or an eye shape analyzer."
+        },
+        {
+          "type": "paragraph",
+          "text": "The good news is that you don't need a studio. You need a window, a plain wall, a steady hand, and about two minutes of setup. This guide walks through lighting, angle, hair, expression, and resolution so your photos work as hard as they can for you."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Lighting: Face the light, not the ceiling"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lighting is the single biggest lever. Soft, even light across your face lets the tool see your actual features instead of shadows. Hard light from above carves dark hollows under your brow and nose. Backlight turns you into a silhouette. Side light splits your face in half."
+        },
+        {
+          "type": "paragraph",
+          "text": "The simplest fix is a window during daytime. Stand facing the window, about an arm's length back, with the light hitting both cheeks evenly. If you're shooting at night, a ring light or even a lamp with a white sheet taped over it (to soften the beam) works. Avoid overhead bathroom lighting, which is flattering in person and terrible on camera."
+        },
+        {
+          "type": "paragraph",
+          "text": "Watch the color temperature too. Warm yellow bulbs push skin tones orange, and cool fluorescent light pushes them blue. Either one throws off color-based analysis. Daylight or a neutral white bulb gives the most accurate read. [Color temperature](https://en.wikipedia.org/wiki/Color_temperature) is the technical term for this, and it's why your face looks different under different lamps."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Face the light source directly. Don't sit with a window behind you.",
+            "Use soft, diffused light. A white curtain over a window works great.",
+            "Turn off overhead lights that cast shadows down your face.",
+            "Avoid colored or mood lighting. Neutral white or daylight is best."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1795786492065-4c015c47a24f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA2NTU5fDB8MXxzZWFyY2h8N3x8UmluZyUyMGxpZ2h0JTIwc2VsZmllJTIwcGhvbmUlMjB0cmlwb2R8ZW58MXwwfHx8MTc5Nzg3MzgwOHww&ixlib=rb-4.1.0&q=80&w=1080&w=1400&q=80",
+          "alt": "A person adjusts a smartphone mounted on a tripod with a ring light, preparing to take a front-facing selfie in a bright room.",
+          "caption": "Photo by Руслана Найда on Unsplash",
+          "photographer": "Руслана Найда",
+          "photographerUrl": "https://unsplash.com/@ruslananaida?utm_source=rizzassist&utm_medium=referral",
+          "photoUrl": "https://unsplash.com/photos/woman-filming-with-smartphone-on-tripod-E8HtjR36J7M?utm_source=rizzassist&utm_medium=referral"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Angle: Straight on, eye level, camera steady"
+        },
+        {
+          "type": "paragraph",
+          "text": "Face shape and eye detection tools work best with a straight-on shot. That means the camera lens is roughly at eye level and pointed directly at you, not up from below or down from above. A high angle makes your forehead look bigger and your jaw smaller. A low angle does the opposite. Neither is a true read."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hold the camera (or prop your phone) at eye level. If you're using a phone, prop it against a stack of books or use a stand. A slightly tilted head is fine for a profile shot, but for face shape detection, keep your head level and look straight into the lens. [Photography composition basics](https://en.wikipedia.org/wiki/Photography) apply here: the simpler the framing, the cleaner the data."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the phone steady. Blur from hand shake softens edges and makes eye spacing harder to measure. If you have a timer, use it. If you don't, brace your elbows on a table. A steady shot beats a fancy one."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Hair: Pull it back so the tool can see your face"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hair frames your face, which is great for style but bad for detection. If your hair covers your forehead, temples, or jawline, the tool can't measure those areas. It will either guess or give you a shape that doesn't match what's actually there."
+        },
+        {
+          "type": "paragraph",
+          "text": "For face shape detection, pull your hair back completely. A headband, a clip, or a quick ponytail works. You don't need to style it. You just need to expose your hairline, temples, cheekbones, and jaw. If you have bangs, pin them back for the shot. You can always put them back after."
+        },
+        {
+          "type": "paragraph",
+          "text": "For eye shape analysis, make sure no strands fall across your eyes or brow. Glasses are another consideration: clear frames are usually fine but thick or reflective lenses can obscure eye shape. If you wear glasses daily, take one shot with them and one without, then compare which gives you a more accurate read."
+        },
+        {
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1654931801396-f6608fcfa031?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA2NTU5fDB8MXxzZWFyY2h8OHx8V29tYW4lMjBwdWxsaW5nJTIwaGFpciUyMGJhY2slMjBwb255dGFpbHxlbnwxfDB8fHwxNzk3ODczODA5fDA&ixlib=rb-4.1.0&q=80&w=1080&w=1400&q=80",
+          "alt": "Close-up of a woman's hands gathering her hair into a ponytail, revealing her forehead and ears, with a mirror in the background.",
+          "caption": "Photo by Volodymyr Hryshchenko on Unsplash",
+          "photographer": "Volodymyr Hryshchenko",
+          "photographerUrl": "https://unsplash.com/@lunarts?utm_source=rizzassist&utm_medium=referral",
+          "photoUrl": "https://unsplash.com/photos/a-person-holding-the-head-with-the-hands-qkJRmy1aFHY?utm_source=rizzassist&utm_medium=referral"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Expression: Neutral face, relaxed eyes, mouth closed"
+        },
+        {
+          "type": "paragraph",
+          "text": "A neutral expression is the default for most face and eye tools. That means a relaxed face, mouth closed, eyes open and looking straight ahead. No big smile, no squint, no raised eyebrows. A smile changes your cheek shape and eye crease. Raised brows change the apparent height of your forehead. The tool wants your resting face."
+        },
+        {
+          "type": "paragraph",
+          "text": "That said, a completely blank stare can look tense. Aim for relaxed, not frozen. Let your jaw hang loose, soften your eyes, and breathe out before you take the shot. [Facial expression](https://en.wikipedia.org/wiki/Facial_expression) research shows that even small muscle changes alter how a face is perceived, so keeping things neutral helps the tool see the structure underneath."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you're using a tool that gives style or makeup recommendations, you might also take one smiling shot for comparison. But start with neutral. It's the baseline."
+        },
+        {
+          "type": "quote",
+          "text": "Neutral doesn't mean serious. It means relaxed enough that your features aren't doing extra work."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Resolution: Sharp, well-lit, and not too zoomed in"
+        },
+        {
+          "type": "paragraph",
+          "text": "Resolution matters more than people think. A low-res photo blurs edges, and edge detection is exactly what face shape and eye tools rely on. You don't need a DSLR. A modern phone camera at normal zoom is plenty. But avoid zooming in digitally, which softens detail. Get closer to the camera instead."
+        },
+        {
+          "type": "paragraph",
+          "text": "[Image resolution](https://en.wikipedia.org/wiki/Image_resolution) affects how much detail an algorithm can extract. A 12-megapixel phone photo is more than enough. What kills quality is compression from messaging apps or screenshots of screenshots. Send the original file, not a compressed copy."
+        },
+        {
+          "type": "paragraph",
+          "text": "Frame your face so it fills about 60 to 70 percent of the image. Too far away and your face is a small cluster of pixels. Too close and you risk lens distortion (wide-angle selfie cameras bend features near the edges). A little distance plus a slight crop beats a close-up every time."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Use the rear camera if you can. It's usually sharper than the front camera.",
+            "Avoid digital zoom. Move closer instead.",
+            "Don't screenshot your photo. Upload the original file.",
+            "Keep the frame clean: plain background, face centered, nothing covering your features."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1592890288564-76628a30a657?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA2NTU5fDB8MXxzZWFyY2h8MXx8UGVyc29uJTIwY2hlY2tpbmclMjBwaG90byUyMG9uJTIwcGhvbmV8ZW58MXwwfHx8MTc5Nzg3MzgwOXww&ixlib=rb-4.1.0&q=80&w=1080&w=1400&q=80",
+          "alt": "A person holds a smartphone and looks at a selfie on the screen, evaluating the lighting and angle, in a well-lit room.",
+          "caption": "Photo by Jonas Leupe on Unsplash",
+          "photographer": "Jonas Leupe",
+          "photographerUrl": "https://unsplash.com/@jonasleupe?utm_source=rizzassist&utm_medium=referral",
+          "photoUrl": "https://unsplash.com/photos/person-holding-black-android-smartphone-wK-elt11pF0?utm_source=rizzassist&utm_medium=referral"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "How to check yourself: A five-minute practice routine"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here's a simple routine you can run right now. It takes about five minutes and will show you exactly how much your setup changes the output."
+        },
+        {
+          "type": "paragraph",
+          "text": "Step 1: Find a window with soft daylight. Stand facing it. Step 2: Pull your hair back and put your phone at eye level against a stack of books. Step 3: Take a neutral shot with a timer. Step 4: Take a second shot with overhead light and your hair down. Step 5: Run both through a face shape detector and compare the results."
+        },
+        {
+          "type": "list",
+          "items": [
+            "If the two results differ, your setup was the variable. Use the better one as your go-to.",
+            "Check that your face is evenly lit. If one side is darker, adjust your position.",
+            "Make sure your eyes are visible and your mouth is closed.",
+            "Look at the background. A plain wall reduces visual noise and helps the tool focus on your face."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Common mistakes and quick fixes"
+        },
+        {
+          "type": "paragraph",
+          "text": "Even with good intentions, a few mistakes show up again and again. Here are the most common ones and how to fix them fast."
+        },
+        {
+          "type": "paragraph",
+          "text": "Backlighting is the classic. You sit with a window behind you and your face goes dark. Fix: turn around and face the window. Overhead lighting is the next. Bathroom lights cast shadows under your eyes and nose. Fix: use a lamp at face level or wait for daylight. Hair in the way is another. Fix: clip it back, even if it feels awkward. It's temporary."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mistake: tilted camera angle. Fix: prop your phone at eye level.",
+            "Mistake: forced smile or raised brows. Fix: relax your face and breathe out before shooting.",
+            "Mistake: blurry photo. Fix: brace your elbows or use a timer.",
+            "Mistake: heavy filter or beauty mode. Fix: turn it off. Filters change face shape and skin texture."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Putting it together: A clean photo for cleaner advice"
+        },
+        {
+          "type": "paragraph",
+          "text": "Once you have a good photo, the tools get more useful. A face shape detector can tell you If you are oval, round, square, heart, or diamond, and that shapes your hairstyle, glasses, and even collar choices. Eye shape tools help with makeup placement and expression coaching. But none of that works if the photo is off."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you want to see how a clean photo changes your results, try the [face shape detector on Rizz Assist](https://rizzassistgo.com/face-shape-detector). Upload a neutral, well-lit, front-facing shot and see what it tells you. Then compare it to an old selfie. The difference is usually obvious."
+        },
+        {
+          "type": "paragraph",
+          "text": "For makeup-specific analysis and try-ons, you can also run the same photo through a [MakeUp Face Ai photo analysis](https://makeupfaceai.com/analyze/) to get color and feature feedback. Their [virtual makeup try-on](https://makeupfaceai.com/try-on/) works best with the same clean setup, and their [MakeUp Face Ai beauty guides](https://makeupfaceai.com/blog/) cover more on lighting and angles if you want to go deeper. Photos stay in your browser for their analyze and try-on flows, which is a nice privacy touch."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Your action plan for better AI results"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here's what to do next. First, set up a simple photo spot: a window, a plain wall, and a way to prop your phone at eye level. Second, take one neutral, well-lit, hair-back shot and save it as your default. Third, run it through a face shape detector and an eye tool to get your baseline. Fourth, keep that photo handy for future try-ons and style checks."
+        },
+        {
+          "type": "paragraph",
+          "text": "The payoff is simple: better input means better advice. You'll get face shape reads that match what you see in the mirror, eye shape guidance that actually fits, and style suggestions that don't feel random. It takes five minutes to set up and saves you from guessing every time you use a tool."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ready to test it? Grab that clean photo and run it through the [face shape detector](https://rizzassistgo.com/face-shape-detector) on Rizz Assist. See what a good setup does for your results."
+        }
+      ],
+      "references": [
+        {
+          "title": "Face shape",
+          "url": "https://en.wikipedia.org/wiki/Face_shape",
+          "author": "Wikipedia contributors",
+          "note": "Overview of common face shape categories and how they are described."
+        },
+        {
+          "title": "Photography basics: Lighting",
+          "url": "https://en.wikipedia.org/wiki/Photography",
+          "note": "General photography principles including lighting and composition."
+        },
+        {
+          "title": "Facial expression",
+          "url": "https://en.wikipedia.org/wiki/Facial_expression",
+          "author": "Wikipedia contributors",
+          "note": "Background on how facial expressions are read and interpreted."
+        },
+        {
+          "title": "Image resolution",
+          "url": "https://en.wikipedia.org/wiki/Image_resolution",
+          "note": "Explanation of how resolution affects image detail and quality."
+        },
+        {
+          "title": "Color temperature",
+          "url": "https://en.wikipedia.org/wiki/Color_temperature",
+          "note": "How different light sources affect color in photos."
+        },
+        {
+          "title": "face shape detector on Rizz Assist",
+          "url": "https://rizzassistgo.com/face-shape-detector",
+          "note": "Linked in the article where this claim appears."
+        },
+        {
+          "title": "MakeUp Face Ai photo analysis",
+          "url": "https://makeupfaceai.com/analyze/",
+          "author": "MakeUp Face Ai",
+          "note": "On-device analysis, photo never uploaded to a vault"
+        },
+        {
+          "title": "virtual makeup try-on",
+          "url": "https://makeupfaceai.com/try-on/",
+          "author": "MakeUp Face Ai",
+          "note": "Partner resource recommended for complementary makeup and face analysis tools."
+        },
+        {
+          "title": "MakeUp Face Ai beauty guides",
+          "url": "https://makeupfaceai.com/blog/",
+          "author": "MakeUp Face Ai",
+          "note": "Partner resource recommended for complementary makeup and face analysis tools."
+        }
+      ],
+      "imageCredits": [
+        {
+          "photographer": "Pouya Hajiebrahimi",
+          "photographerUrl": "https://unsplash.com/@pouya_he?utm_source=rizzassist&utm_medium=referral",
+          "photoUrl": "https://unsplash.com/photos/a-black-and-white-photo-of-a-womans-face-detMGClpOHs?utm_source=rizzassist&utm_medium=referral",
+          "alt": "A woman faces the camera directly, soft window light illuminating her face evenly, neutral expression, hair pulled back, sharp focus on eyes."
+        },
+        {
+          "photographer": "Руслана Найда",
+          "photographerUrl": "https://unsplash.com/@ruslananaida?utm_source=rizzassist&utm_medium=referral",
+          "photoUrl": "https://unsplash.com/photos/woman-filming-with-smartphone-on-tripod-E8HtjR36J7M?utm_source=rizzassist&utm_medium=referral",
+          "alt": "A person adjusts a smartphone mounted on a tripod with a ring light, preparing to take a front-facing selfie in a bright room."
+        },
+        {
+          "photographer": "Volodymyr Hryshchenko",
+          "photographerUrl": "https://unsplash.com/@lunarts?utm_source=rizzassist&utm_medium=referral",
+          "photoUrl": "https://unsplash.com/photos/a-person-holding-the-head-with-the-hands-qkJRmy1aFHY?utm_source=rizzassist&utm_medium=referral",
+          "alt": "Close-up of a woman's hands gathering her hair into a ponytail, revealing her forehead and ears, with a mirror in the background."
+        },
+        {
+          "photographer": "Jonas Leupe",
+          "photographerUrl": "https://unsplash.com/@jonasleupe?utm_source=rizzassist&utm_medium=referral",
+          "photoUrl": "https://unsplash.com/photos/person-holding-black-android-smartphone-wK-elt11pF0?utm_source=rizzassist&utm_medium=referral",
+          "alt": "A person holds a smartphone and looks at a selfie on the screen, evaluating the lighting and angle, in a well-lit room."
+        }
+      ],
+      "generated": true,
+      "includesPartnerBacklinks": true,
+      "relatedToolHref": "/face-shape-detector",
+      "relatedToolLabel": "Try Face Shape Detection"
+    },
+    {
       "slug": "eyebrow-grooming-for-presence-practical-guide",
       "title": "Eyebrow Grooming for Presence: A Practical Guide",
       "excerpt": "Learn how natural eyebrow thickness, stray cleanup, and barber communication can sharpen your eye contact and boost your presence. A clear, practical guide.",
@@ -14887,6 +15250,7 @@
     }
   ],
   "topicHistory": [
+    "photo-setup-face-tools",
     "eyebrow-grooming-presence",
     "communication-styles",
     "first-message-dating",
@@ -14897,8 +15261,7 @@
     "dating-first-impressions",
     "eye-shape-makeup-101",
     "color-analysis-wardrobe",
-    "charisma-conversation",
-    "photo-setup-face-tools"
+    "charisma-conversation"
   ],
-  "lastGeneratedDate": "2026-12-20"
+  "lastGeneratedDate": "2026-12-21"
 }
