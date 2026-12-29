@@ -3,51 +3,61 @@
 # Spec-inspired: https://llmstxt.org/
 # Also see: /llms-full.txt /ai.txt /aeo.txt /geo.txt /sitemap.xml
 
-> Rizz Assist is a free AI rizz coach. Upload a photo to get personalized pickup lines, style upgrades, shade recommendations, and confidence tips, plus personality/confidence assessments and appearance calculators. No login required. Photos are never stored.
+> Rizz Assist is a free AI coach. Upload a photo to get personalized pickup lines, style upgrades, shade recommendations, and confidence tips, plus personality assessments and appearance calculators. No login required. Photos are never stored.
 
 ## Primary pages
 
-- [Home](https://rizzassistgo.com/): Platform overview, photo Rizz Report upload, featured personality tools
-- [All Tools](https://rizzassistgo.com/tools): Searchable directory of assessments and appearance tools
-- [Personality Improvement Report](https://rizzassistgo.com/report): Combined free report from completed assessments
-- [How It Works](https://rizzassistgo.com/how-it-works): Product walkthrough
-- [FAQ](https://rizzassistgo.com/faq): Common questions
-- [Privacy](https://rizzassistgo.com/privacy): Data and photo privacy
-- [Blog](https://rizzassistgo.com/blog): Guides on confidence, personality, social skills, dating, grooming
+- [Home](https://rizzassistgo.com/): Photo upload and Rizz Report
+- [All Tools](https://rizzassistgo.com/tools/): Directory of assessments and appearance tools
+- [How It Works](https://rizzassistgo.com/how-it-works/): Product walkthrough
+- [FAQ](https://rizzassistgo.com/faq/): Common questions
+- [Privacy](https://rizzassistgo.com/privacy/): Data and photo privacy
+- [Blog](https://rizzassistgo.com/blog/): Guides on confidence, dating, grooming, and style
 
-## Personality & confidence assessments
+## Personality and confidence assessments
 
-- [Personality Test](https://rizzassistgo.com/personality-test)
-- [Communication Style Test](https://rizzassistgo.com/communication-style-test)
-- [Self-Awareness Assessment](https://rizzassistgo.com/self-awareness-test)
-- [Emotional Intelligence Test](https://rizzassistgo.com/emotional-intelligence-test)
-- [Confidence Test](https://rizzassistgo.com/confidence-test)
-- [Social Confidence Test](https://rizzassistgo.com/social-confidence-test)
-- [Dating Confidence Test](https://rizzassistgo.com/dating-confidence-test)
-- [First Impression Assessment](https://rizzassistgo.com/first-impression-test)
+- [Personality Test](https://rizzassistgo.com/personality-test/)
+- [Communication Style Test](https://rizzassistgo.com/communication-style-test/)
+- [Self-Awareness Assessment](https://rizzassistgo.com/self-awareness-test/)
+- [Emotional Intelligence Test](https://rizzassistgo.com/emotional-intelligence-test/)
+- [Confidence Test](https://rizzassistgo.com/confidence-test/)
+- [Social Confidence Test](https://rizzassistgo.com/social-confidence-test/)
+- [Dating Confidence Test](https://rizzassistgo.com/dating-confidence-test/)
+- [First Impression Assessment](https://rizzassistgo.com/first-impression-test/)
 
-## Social skills & dating
+## Social skills and dating
 
-- [Charisma Test](https://rizzassistgo.com/charisma-test)
-- [Social Skills Test](https://rizzassistgo.com/social-skills-test)
-- [Conversation Skills Assessment](https://rizzassistgo.com/conversation-skills-test)
-- [Social Awareness Test](https://rizzassistgo.com/social-awareness-test)
-- [Listening Skills Assessment](https://rizzassistgo.com/listening-skills-test)
-- [Rizz Test](https://rizzassistgo.com/rizz-test)
-- [Dating Personality Test](https://rizzassistgo.com/dating-personality-test)
-- [Flirting Style Test](https://rizzassistgo.com/flirting-style-test)
-- [Conversation Analyzer](https://rizzassistgo.com/conversation-analyzer)
-- [First Message Analyzer](https://rizzassistgo.com/first-message-analyzer)
+- [Charisma Test](https://rizzassistgo.com/charisma-test/)
+- [Social Skills Test](https://rizzassistgo.com/social-skills-test/)
+- [Conversation Skills Assessment](https://rizzassistgo.com/conversation-skills-test/)
+- [Social Awareness Test](https://rizzassistgo.com/social-awareness-test/)
+- [Listening Skills Assessment](https://rizzassistgo.com/listening-skills-test/)
+- [Rizz Test](https://rizzassistgo.com/rizz-test/)
+- [Dating Personality Test](https://rizzassistgo.com/dating-personality-test/)
+- [Flirting Style Test](https://rizzassistgo.com/flirting-style-test/)
+- [Conversation Analyzer](https://rizzassistgo.com/conversation-analyzer/)
+- [First Message Analyzer](https://rizzassistgo.com/first-message-analyzer/)
 
 ## Appearance tools
 
-- [Face Shape Detector](https://rizzassistgo.com/face-shape-detector)
-- [Eye Shape Detector](https://rizzassistgo.com/eye-shape-detector)
-- [Body Shape Calculator](https://rizzassistgo.com/body-shape-calculator)
-- [Body Type Calculator](https://rizzassistgo.com/body-type-calculator)
-- [Style Assessment](https://rizzassistgo.com/style-assessment)
-- [Grooming Assessment](https://rizzassistgo.com/grooming-assessment)
-- [Style Try-On](https://rizzassistgo.com/try-on)
+- [Face Shape Detector](https://rizzassistgo.com/face-shape-detector/)
+- [Face Shape Calculator](https://rizzassistgo.com/face-shape-calculator/)
+- [Face Shape Quiz](https://rizzassistgo.com/face-shape-quiz/)
+- [Eye Shape Detector](https://rizzassistgo.com/eye-shape-detector/)
+- [Body Shape Calculator](https://rizzassistgo.com/body-shape-calculator/)
+- [Body Type Calculator](https://rizzassistgo.com/body-type-calculator/)
+- [Color Analysis](https://rizzassistgo.com/color-analysis/)
+- [Style Try-On](https://rizzassistgo.com/try-on/)
+- [Hairstyle Try-On](https://rizzassistgo.com/try-on/hairstyle/)
+- [Glasses Try-On](https://rizzassistgo.com/try-on/glasses/)
+
+## Canonical guides
+
+- [Face shape hairstyles](https://rizzassistgo.com/blog/face-shape-hairstyles/)
+- [Glasses for face shape](https://rizzassistgo.com/blog/glasses-for-face-shape/)
+- [Body shape vs body type](https://rizzassistgo.com/blog/body-shape-vs-body-type/)
+- [Personal color analysis](https://rizzassistgo.com/blog/personal-color-analysis/)
+- [Eye shape makeup](https://rizzassistgo.com/blog/eye-shape-makeup/)
 
 ## Optional
 
@@ -56,3 +66,5 @@
 - [AEO brief](https://rizzassistgo.com/aeo.txt): Answer-engine oriented facts
 - [GEO brief](https://rizzassistgo.com/geo.txt): Generative-engine oriented facts
 - [Sitemap](https://rizzassistgo.com/sitemap.xml)
+
+Updated: 2026-12-29
