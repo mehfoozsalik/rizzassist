@@ -28,7 +28,7 @@ import { BODY_TYPE_PROFILES } from '@/lib/bodyType';
 const PAGE_URL = `${SITE_URL}/body-type-calculator`;
 
 export const metadata: Metadata = {
-  title: 'Body Type Calculator for Men and Women | Rizz Assist',
+  title: 'Body Type Calculator for Men and Women',
   description:
     "Free body type calculator for men and women. Find out if you're an ectomorph, mesomorph, or endomorph and get fitness, diet, and style tips tailored to your build.",
   keywords: [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: 'Body Type Calculator for Men and Women | Rizz Assist',
+    title: 'Body Type Calculator for Men and Women',
     description:
       "Free body type calculator for men and women. Find out if you're an ectomorph, mesomorph, or endomorph and get fitness, diet, and style tips tailored to your build.",
     url: PAGE_URL,
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Body Type Calculator for Men and Women | Rizz Assist',
+    title: 'Body Type Calculator for Men and Women',
     description:
       "Free body type calculator for men and women. Find out if you're an ectomorph, mesomorph, or endomorph and get fitness, diet, and style tips tailored to your build.",
     images: ['/twitter-image.png'],
@@ -389,7 +389,7 @@ export default function BodyTypeCalculatorPage() {
               <p className="mt-12 text-center text-sm text-gray-500 dark:text-white/40">
                 Want the full breakdown of each type?{' '}
                 <Link
-                  href="/features/body-type-calculator"
+                  href="/blog/body-shape-vs-body-type"
                   className="font-medium text-brand-600 underline hover:no-underline"
                 >
                   Read the body type guide

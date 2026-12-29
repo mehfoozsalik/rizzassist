@@ -8,10 +8,10 @@ import { ToolsHub } from '@/components/assessments/ToolsHub';
 export const metadata: Metadata = {
   title: 'Explore All Tools: Personality, Confidence & Appearance',
   description:
-    'Browse RizzAssist tools: personality tests, confidence assessments, social skills, rizz & dating quizzes, face shape, eye shape, and body calculators.',
+    'Browse Rizz Assist tools: personality tests, confidence assessments, social skills, rizz and dating quizzes, face shape, eye shape, and body calculators.',
   alternates: { canonical: `${SITE_URL}/tools` },
   openGraph: {
-    title: 'Explore All Tools | Rizz Assist',
+    title: 'Explore All Tools: Personality, Confidence and Appearance',
     description:
       'Personality, confidence, social skills, dating, and appearance tools in one self-improvement platform.',
     url: `${SITE_URL}/tools`,
@@ -27,7 +27,7 @@ export default function ToolsPage() {
       <main id="main-content">
         <section className="bg-ink-900 px-4 py-14 text-center">
           <h1 className="text-3xl font-extrabold text-white sm:text-4xl">
-            Explore RizzAssist Tools
+            Explore Rizz Assist Tools
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-white/65">
             Understand yourself. Improve your personality. Build confidence. Browse

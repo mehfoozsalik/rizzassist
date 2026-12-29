@@ -8,4 +8,4 @@ export const SITE_TAGLINE =
   'Level Up Your Rizz: AI-Powered Style, Pickup Lines & Confidence Coach';
 
 export const SITE_DESCRIPTION =
-  "Upload your photo and let Rizz Assist's AI analyze your look, suggest outfit upgrades, recommend shades, generate personalized pickup lines, and help you radiate confidence. Free. No login required.";
+  'Upload a photo to get personalized pickup lines, outfit notes, shade recommendations, and a Rizz Report. Free. No login. Photos never stored.';

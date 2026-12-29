@@ -1,7 +1,11 @@
 import path from 'path';
+import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const blogRedirects = JSON.parse(
+  readFileSync(path.join(__dirname, 'data/blog/redirects.json'), 'utf8')
+);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -22,6 +26,31 @@ const nextConfig = {
   },
   compress: true,
   trailingSlash: true,
+  async redirects() {
+    const blog = Object.entries(blogRedirects).map(([from, to]) => ({
+      source: `/blog/${from}`,
+      destination: `/blog/${to}`,
+      permanent: true,
+    }));
+    return [
+      ...blog,
+      {
+        source: '/features/body-shape-calculator',
+        destination: '/body-shape-calculator',
+        permanent: true,
+      },
+      {
+        source: '/features/body-type-calculator',
+        destination: '/body-type-calculator',
+        permanent: true,
+      },
+      {
+        source: '/features/eye-shape-detector',
+        destination: '/eye-shape-detector',
+        permanent: true,
+      },
+    ];
+  },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },

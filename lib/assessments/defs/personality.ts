@@ -10,7 +10,7 @@ export const personalityTest: AssessmentDefinition = {
   description:
     'Discover your personality traits, communication style, social strengths, and areas for improvement with our AI-powered assessment.',
   whatItMeasures:
-    'The RizzAssist Personality Assessment looks at how you communicate, show up socially, and approach relationships across confidence, authenticity, awareness, and emotional skills. It is a practical reflection tool, not a clinical personality inventory.',
+    'The Rizz Assist Personality Assessment looks at how you communicate, show up socially, and approach relationships across confidence, authenticity, awareness, and emotional skills. It is a practical reflection tool, not a clinical personality inventory.',
   minutes: 5,
   relatedSlugs: ['confidence-test', 'communication-style-test', 'charisma-test', 'emotional-intelligence-test'],
   faqs: [

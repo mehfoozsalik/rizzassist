@@ -25,7 +25,6 @@ export function WebAppSchema() {
           logo: `${SITE_URL}/assets/logo.svg`,
           description:
             'AI-powered rizz coach that analyzes your photo to generate pickup lines, style tips, shades recommendations, and confidence advice.',
-          sameAs: [],
         }}
       />
       <JsonLd

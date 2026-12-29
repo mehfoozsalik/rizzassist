@@ -123,7 +123,7 @@ export function AssessmentExperience({ definition }: { definition: AssessmentDef
             {
               step: '2',
               title: 'Analyze',
-              text: 'RizzAssist scores your responses across relevant dimensions with a consistent rules engine.',
+              text: 'Rizz Assist scores your responses across relevant dimensions with a consistent rules engine.',
             },
             {
               step: '3',
@@ -167,7 +167,16 @@ export function AssessmentExperience({ definition }: { definition: AssessmentDef
       <section className="glass-card rounded-2xl p-6">
         <h2 className="text-lg font-bold text-ink-900 dark:text-white">FAQ</h2>
         <dl className="mt-4 space-y-4">
-          {definition.faqs.map((f) => (
+          {(definition.faqs.some((f) => f.question.toLowerCase().includes('measure'))
+            ? definition.faqs
+            : [
+                {
+                  question: `What does the ${definition.title} measure?`,
+                  answer: definition.whatItMeasures,
+                },
+                ...definition.faqs,
+              ]
+          ).map((f) => (
             <div key={f.question}>
               <dt className="text-sm font-semibold text-ink-900 dark:text-white">{f.question}</dt>
               <dd className="mt-1 text-sm text-ink-600 dark:text-white/55">{f.answer}</dd>

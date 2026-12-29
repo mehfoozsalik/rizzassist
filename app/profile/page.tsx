@@ -39,7 +39,7 @@ export default function ProfilePage() {
       <main id="main-content" className="min-h-[70vh] bg-cream-50 dark:bg-ink-800">
         <div className="mx-auto max-w-3xl px-4 py-12">
           <h1 className="text-3xl font-extrabold text-ink-900 dark:text-white">
-            My RizzAssist Profile
+            My Rizz Assist Profile
           </h1>
           <p className="mt-2 text-sm text-ink-600 dark:text-white/55">
             Saved on this device. Complete assessments to build your personality profile and track

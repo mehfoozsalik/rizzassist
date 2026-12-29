@@ -26,7 +26,7 @@ export function AssessmentResults({ result, related, onRetake }: Props) {
     <div className="space-y-6">
       <section className="glass-card rounded-2xl p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
-          Your RizzAssist profile
+          Your Rizz Assist profile
         </p>
         <h2 className="mt-1 text-2xl font-bold text-ink-900 dark:text-white">
           {result.title} results

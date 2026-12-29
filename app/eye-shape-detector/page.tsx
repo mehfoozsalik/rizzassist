@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: 'AI Eye Shape Analyzer & Chart: Find Your Eye Shape Free | Rizz Assist',
+    title: 'AI Eye Shape Analyzer & Chart: Find Your Eye Shape Free',
     description:
       'Free AI eye shape analyzer and detector. Upload a photo to identify your eye shape from the full chart, almond, hooded, monolid, and more, plus makeup tips for your eyes. No login.',
     url: PAGE_URL,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Eye Shape Analyzer & Chart: Find Your Eye Shape Free | Rizz Assist',
+    title: 'AI Eye Shape Analyzer & Chart: Find Your Eye Shape Free',
     description:
       'Free AI eye shape analyzer and detector. Upload a photo to identify your eye shape from the full chart, almond, hooded, monolid, and more, plus makeup tips for your eyes. No login.',
     images: ['/twitter-image.png'],
@@ -233,7 +233,7 @@ export default function EyeShapeDetectorPage() {
               <p className="mt-10 text-center text-sm text-gray-500 dark:text-white/40">
                 Want makeup tips for every eye shape?{' '}
                 <Link
-                  href="/features/eye-shape-detector"
+                  href="/blog/eye-shape-makeup"
                   className="font-medium text-brand-600 underline hover:no-underline"
                 >
                   Read the eye shape guide

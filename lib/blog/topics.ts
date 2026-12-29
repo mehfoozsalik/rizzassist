@@ -193,11 +193,11 @@ export const BLOG_TOPICS: BlogTopic[] = [
   },
 ];
 
-/** Pick a topic that hasn’t been used recently; fall back to day-of-year rotation. */
-export function pickDailyTopic(usedIds: string[], date = new Date()): BlogTopic {
+/** Pick an unused topic only. Never recycle a topic that already has a live URL. */
+export function pickDailyTopic(usedIds: string[], date = new Date()): BlogTopic | null {
   const unused = BLOG_TOPICS.filter((t) => !usedIds.includes(t.id));
-  const pool = unused.length > 0 ? unused : BLOG_TOPICS;
+  if (unused.length === 0) return null;
   const start = new Date(date.getFullYear(), 0, 0);
   const dayOfYear = Math.floor((date.getTime() - start.getTime()) / 86_400_000);
-  return pool[dayOfYear % pool.length];
+  return unused[dayOfYear % unused.length];
 }

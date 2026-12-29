@@ -6,6 +6,7 @@ import { WebAppSchema } from "@/components/seo/SchemaMarkup";
 import { GoogleAnalytics } from "@/components/ui/GoogleAnalytics";
 import { AppToaster } from "@/components/ui/AppToaster";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { SkipToContent } from "@/components/seo/SkipToContent";
 import "./globals.css";
 
 const InstallPrompt = dynamic(
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Rizz Assist: AI Rizz Coach | Pickup Lines, Style Tips & Look Analysis",
+      "Rizz Assist: AI Pickup Lines, Style Tips & Photo Analysis",
     template: "%s | Rizz Assist",
   },
   description: SITE_DESCRIPTION,
@@ -94,9 +95,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
   verification: {
     google: "google52c30d45ed78593f",
   },
@@ -127,6 +125,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-cream-50 text-gray-900 antialiased dark:bg-ink-900 dark:text-white">
+        <SkipToContent />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

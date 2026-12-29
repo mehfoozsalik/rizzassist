@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { canonicalSlugFor } from '@/lib/blog/canonical';
 import { SITE_URL, SITE_NAME } from '@/lib/config';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -81,6 +82,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const dynamic = 'force-dynamic';
 
 export default async function BlogPostPage({ params }: Props) {
+  const canonical = canonicalSlugFor(params.slug);
+  if (canonical !== params.slug) redirect(`/blog/${canonical}`);
+
   const post = await getPost(params.slug);
   if (!post) notFound();
 

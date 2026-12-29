@@ -18,10 +18,13 @@ export const metadata: Metadata = {
     'Rizz Assist tools for barbers, stylists, image consultants, and confidence coaches, face shape, try-on, body calculators, and eye analysis for client personality grooming.',
   alternates: { canonical: `${SITE_URL}/professionals` },
   openGraph: {
-    title: 'For Professionals | Rizz Assist',
+    title: 'For Professionals: Grooming Tools for Stylists & Coaches | Rizz Assist',
+    description:
+      'Rizz Assist tools for barbers, stylists, image consultants, and confidence coaches, face shape, try-on, body calculators, and eye analysis.',
     url: `${SITE_URL}/professionals`,
     siteName: SITE_NAME,
     type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Rizz Assist tools for professionals' }],
   },
 };
 

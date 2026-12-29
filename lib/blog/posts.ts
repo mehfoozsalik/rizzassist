@@ -1,3 +1,4 @@
+import { canonicalSlugFor } from './canonical';
 import { readGeneratedIndex } from './storage';
 import type { BlogPost } from './types';
 
@@ -6,347 +7,142 @@ export type { BlogPost, BlogBlock, BlogReference } from './types';
 export const STATIC_BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-become-more-confident-socially',
-    title: 'How to Become More Confident Socially',
+    title: 'How to become more confident socially',
     excerpt:
-      'Practical habits for social confidence, then measure your baseline with the free Social Confidence Test on Rizz Assist.',
+      'Social confidence grows from small daily reps, not a personality transplant. Start with one greeting, one question, and one recovery line.',
     category: 'Confidence',
     date: '2026-10-05',
-    readMinutes: 5,
+    readMinutes: 8,
     author: 'Rizz Assist',
     content: [],
     blocks: [
       {
-        type: 'heading',
-        level: 2,
-        text: 'Social confidence is a practice, not a personality transplant',
-      },
-      {
         type: 'paragraph',
-        text: 'Start with low-stakes reps: greet a barista by name, ask one open question in a group, and leave before you spiral into overthinking. Small wins stack faster than waiting to “feel ready.”',
+        text: 'You get more confident socially by practicing small, repeatable actions until they feel ordinary. Waiting to "feel ready" keeps you stuck. One greeting, one follow-up question, and one calm recovery after an awkward pause will move you further than another pep talk.',
       },
       {
         type: 'heading',
         level: 2,
-        text: 'Habits that raise your social baseline',
+        text: 'Why confidence feels fake at first',
       },
       {
         type: 'paragraph',
-        text: 'Prepare two curiosity questions before events. Speak 10% slower. Recover from awkward moments with a smile and a topic shift instead of an apology loop.',
+        text: 'Most people treat confidence like a mood. If the mood is missing, they stay quiet. That is backwards. The feeling usually shows up after you act, not before.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Think about the last time you walked into a room where you knew nobody. Your brain ran a threat check: Will I say something dumb? Will they notice I am nervous? That check is normal. The people who look relaxed have simply practiced enough that the check gets quieter.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'A simple weekly practice',
+      },
+      {
+        type: 'paragraph',
+        text: 'Pick reps that are slightly uncomfortable, not dramatic. If ordering coffee is easy, add one extra sentence. If group chats drain you, send one useful reply instead of lurking for an hour.',
       },
       {
         type: 'list',
         items: [
-          'One micro-rep daily (greeting, compliment, or follow-up question)',
-          'Two prepared openers for the next social setting',
-          'One recovery phrase you actually like using',
+          'Day 1: Greet one person by name, even if it is a cashier or coworker.',
+          'Day 2: Ask one open question and wait a full beat before jumping in.',
+          'Day 3: Share one short opinion instead of only agreeing.',
+          'Day 4: Stay in a conversation 30 seconds longer than you want to leave.',
+          'Day 5: Recover from an awkward moment with a smile and a topic shift, not an apology loop.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Example: you blank after someone asks what you do. Instead of "Sorry, I am bad at this," try "I work in design. What about you, how did you end up here?" The second line moves the moment forward.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Mistakes that keep people stuck',
+      },
+      {
+        type: 'list',
+        items: [
+          'Saving practice for high-stakes nights only. Low-stakes reps are where skill is built.',
+          'Replaying every conversation for an hour afterward. Note one thing to try next time, then stop.',
+          'Copying louder people. Confidence that does not match your pace looks like a costume.',
         ],
       },
       {
         type: 'heading',
         level: 2,
-        text: 'Measure progress with Rizz Assist',
+        text: 'What to do next',
       },
       {
         type: 'paragraph',
-        text: 'When you want a baseline, take the Rizz Assist Social Confidence Test and Confidence Test, then retest in a few weeks to see what improved.',
+        text: 'Choose one rep from the list and do it today. Then take the Social Confidence Test on Rizz Assist so you have a baseline. Repeat the same rep for a week before you add a harder one.',
       },
     ],
     relatedToolHref: '/social-confidence-test',
-    relatedToolLabel: 'Test Your Social Confidence',
-  },
-  {
-    slug: 'communication-styles-self-awareness',
-    title: 'Communication Styles and Self-Awareness',
-    excerpt:
-      'How clarity, listening, and authenticity shape first impressions, plus free tools on Rizz Assist to map your style.',
-    category: 'Personality',
-    date: '2026-10-04',
-    readMinutes: 5,
-    author: 'Rizz Assist',
-    content: [],
-    blocks: [
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Chemistry is often just communication',
-      },
-      {
-        type: 'paragraph',
-        text: 'People often judge “chemistry” by communication: Do you listen? Do you over-explain? Do you match energy without losing yourself?',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Self-awareness upgrades the pattern',
-      },
-      {
-        type: 'paragraph',
-        text: 'Self-awareness helps you notice when you interview someone, dominate airtime, or avoid conflict. Naming the pattern is the first upgrade.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Map your style on Rizz Assist',
-      },
-      {
-        type: 'paragraph',
-        text: 'Try the Communication Style Test and Self-Awareness Assessment on Rizz Assist, then see related recommendations in your Personality Improvement Report.',
-      },
-    ],
-    relatedToolHref: '/personality-test',
-    relatedToolLabel: 'Take the Personality Test',
+    relatedToolLabel: 'Take the Social Confidence Test',
   },
   {
     slug: 'how-to-start-conversations',
-    title: 'How to Start Conversations That Feel Natural',
+    title: 'How to start conversations that feel natural',
     excerpt:
-      'Openers, follow-ups, and exits that create real connection, without forced pickup lines. Practice with free Rizz Assist tools.',
+      'Start with a specific, easy-to-answer opener tied to the room you are in. Skip clever lines that ask the other person to perform.',
     category: 'Social Skills',
     date: '2026-10-03',
-    readMinutes: 4,
+    readMinutes: 8,
     author: 'Rizz Assist',
     content: [],
     blocks: [
       {
-        type: 'heading',
-        level: 2,
-        text: 'Use specific, easy-to-answer openers',
-      },
-      {
         type: 'paragraph',
-        text: 'Strong openers are specific and easy to answer. Reference a shared context, ask about a preference, then follow the thread they give you.',
+        text: 'The easiest way to start a conversation is to name something you both can see, then ask a question that is simple to answer. Clever lines fail because they put the other person on stage. A plain opener gives them a way in.',
       },
       {
         type: 'heading',
         level: 2,
-        text: 'Aim for exchange, not interrogation',
+        text: 'Openers that actually work',
       },
       {
         type: 'paragraph',
-        text: 'Share a short story, then return a question. Leave with a clear next step when it matters. Forced pickup lines fail when they ignore the room.',
+        text: 'Good openers are specific to the moment. "This playlist is doing a lot" at a party beats "Come here often." At work, "How did the client call go?" beats a vague "Busy day?"',
+      },
+      {
+        type: 'list',
+        items: [
+          'Shared context: the event, the line, the weather, the food.',
+          'A preference: "Are you more of a tea person or a coffee person?"',
+          'A light observation plus a question: "That talk ran long. Did you catch the last point?"',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Example: you are waiting for a friend outside a venue. Someone else is waiting too. "Have you been here before, or is this your first time?" is enough. If they answer, follow the detail they give you.',
       },
       {
         type: 'heading',
         level: 2,
-        text: 'Practice with Rizz Assist',
+        text: 'Keep it a two-way exchange',
       },
       {
         type: 'paragraph',
-        text: 'Practice with the Conversation Skills Assessment and Charisma Test, or analyze dating openers with the First Message Analyzer.',
+        text: 'After they answer, add one short detail about yourself, then return the ball. Questions without any sharing feel like an interview. Sharing without a question turns into a monologue.',
+      },
+      {
+        type: 'paragraph',
+        text: 'If the thread dies, that is not a verdict on you. End cleanly: "Good talking with you. I am going to grab a drink." Leaving well is part of starting well.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'What to do next',
+      },
+      {
+        type: 'paragraph',
+        text: 'Write two openers for the next place you will be, then use one of them. If you want a baseline first, take the Conversation Skills Assessment on Rizz Assist and practice the weak spot it flags.',
       },
     ],
     relatedToolHref: '/conversation-skills-test',
     relatedToolLabel: 'Assess Conversation Skills',
-  },
-  {
-    slug: 'dating-communication-first-impressions',
-    title: 'Dating Communication and First Impressions',
-    excerpt:
-      'Show interest without intensity. Build first-date presence with clarity, curiosity, and calm, then check your patterns on Rizz Assist.',
-    category: 'Dating',
-    date: '2026-10-02',
-    readMinutes: 5,
-    author: 'Rizz Assist',
-    content: [],
-    blocks: [
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Clarity beats cleverness when nerves run high',
-      },
-      {
-        type: 'paragraph',
-        text: 'Dating confidence shows up in how you text, suggest plans, and recover from silence. Clarity beats cleverness when nerves run high.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Warmth and listening outperform rehearsed lines',
-      },
-      {
-        type: 'paragraph',
-        text: 'On a first meeting, warmth and listening outperform rehearsed lines. Match energy lightly and leave people curious to continue.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Map your dating patterns',
-      },
-      {
-        type: 'paragraph',
-        text: 'Map your patterns with the Dating Personality Test, Rizz Test, and First Impression Assessment on Rizz Assist.',
-      },
-    ],
-    relatedToolHref: '/rizz-test',
-    relatedToolLabel: 'Take the Rizz Test',
-  },
-  {
-    slug: 'face-shape-grooming-guide',
-    title: 'Face Shape Grooming Guide: Present Yourself with Intention',
-    excerpt:
-      'How oval, round, square, heart, diamond, oblong, and triangle faces guide hair, glasses, and presence, with Rizz Assist face tools.',
-    category: 'Grooming',
-    date: '2026-10-01',
-    readMinutes: 6,
-    author: 'Rizz Assist',
-    content: [],
-    blocks: [
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Start with proportions, not a vanity score',
-      },
-      {
-        type: 'paragraph',
-        text: 'Personality grooming starts with understanding your proportions, not chasing a score. Your face shape tells you which hair lines, frames, and expressions make you look intentional.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Quick face shape cues',
-      },
-      {
-        type: 'paragraph',
-        text: 'Oval faces are versatile: pick styles that match your energy. Round faces gain polish from vertical volume. Square faces soften with texture. Heart and diamond shapes benefit from balance at the chin. Oblong faces need horizontal width; triangle shapes need crown volume.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Preview changes privately on Rizz Assist',
-      },
-      {
-        type: 'paragraph',
-        text: 'Use Rizz Assist’s face shape detector or try-on tools to preview changes privately, then bring a clear brief to your barber or stylist.',
-      },
-    ],
-    relatedToolHref: '/face-shape-detector',
-    relatedToolLabel: 'Detect Your Face Shape',
-  },
-  {
-    slug: 'mens-eyebrow-grooming-presence',
-    title: 'Men’s Eyebrow Grooming for Confident Presence',
-    excerpt:
-      'Thickness norms, stray hairs, and how to talk to a barber, framed as presence and grooming, not trends.',
-    category: "Men's Guide",
-    date: '2026-09-20',
-    readMinutes: 5,
-    author: 'Rizz Assist',
-    content: [],
-    blocks: [
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Brows frame eye contact and presence',
-      },
-      {
-        type: 'paragraph',
-        text: 'Brows frame eye contact, and that is one of the fastest signals of presence. Keep them natural: clean the unibrow area, trim long strays, and avoid over-plucking into thin arches unless that matches your personal style.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'What to tell your barber',
-      },
-      {
-        type: 'paragraph',
-        text: 'Tell your barber: “Clean the middle, keep thickness, light tidy on the edges.” Bring a selfie in natural light so they see your true brow line.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Pair brows with face shape tips',
-      },
-      {
-        type: 'paragraph',
-        text: 'Pair brow care with face shape tips. Soft arches help square faces; fuller brows support heart and diamond mid-faces. Try the Rizz Assist Grooming Assessment for a fuller checklist.',
-      },
-    ],
-    relatedToolHref: '/grooming-assessment',
-    relatedToolLabel: 'Grooming Assessment',
-  },
-  {
-    slug: 'body-shape-vs-body-type-confidence',
-    title: 'Body Shape vs Body Type: Dress for Confidence',
-    excerpt:
-      'Silhouette ratios vs somatotypes, how both Rizz Assist calculators help you choose clothes that support confidence.',
-    category: 'Style',
-    date: '2026-09-10',
-    readMinutes: 5,
-    author: 'Rizz Assist',
-    content: [],
-    blocks: [
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Shape is proportions; type leans training',
-      },
-      {
-        type: 'paragraph',
-        text: 'Body shape (hourglass, pear, rectangle…) is about proportions. Body type (ecto/meso/endo) leans metabolic and training. Together they guide fits that feel like you.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Clothes that skim correctly raise presence',
-      },
-      {
-        type: 'paragraph',
-        text: 'When clothes skim your shape correctly, posture and confidence follow, that is personality improvement through grooming and style.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Start with Rizz Assist calculators',
-      },
-      {
-        type: 'paragraph',
-        text: 'Start with Rizz Assist body calculators, then apply dress colors from your Rizz Report.',
-      },
-    ],
-    relatedToolHref: '/style-assessment',
-    relatedToolLabel: 'Start Style Assessment',
-  },
-  {
-    slug: 'first-photo-setup-face-tools',
-    title: 'Photo Setup Guide for Face & Eye Tools',
-    excerpt:
-      'Lighting, angle, and hair tips so Rizz Assist face shape, eye shape, and try-on tools give cleaner grooming advice.',
-    category: 'How-to',
-    date: '2026-08-28',
-    readMinutes: 4,
-    author: 'Rizz Assist',
-    content: [],
-    blocks: [
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Lighting and framing that work',
-      },
-      {
-        type: 'paragraph',
-        text: 'Face the camera straight on. Soft daylight from the front beats overhead shadows. Pull hair off the forehead and remove sunglasses.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Expression and resolution tips',
-      },
-      {
-        type: 'paragraph',
-        text: 'Neutral expression helps landmark detection. One face in frame. High resolution helps try-on alignment.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'If detection fails, retake',
-      },
-      {
-        type: 'paragraph',
-        text: 'If detection fails, retake, don’t force a blurry crop. Good input = better grooming output from Rizz Assist tools.',
-      },
-    ],
-    relatedToolHref: '/tools',
-    relatedToolLabel: 'Explore All Tools',
   },
 ];
 
@@ -366,8 +162,9 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 }
 
 export async function getPost(slug: string): Promise<BlogPost | undefined> {
+  const canonical = canonicalSlugFor(slug);
   const posts = await getAllPosts();
-  return posts.find((p) => p.slug === slug);
+  return posts.find((p) => p.slug === canonical || p.slug === slug);
 }
 
 /** Sync lookup for static posts only (build-time helpers). */

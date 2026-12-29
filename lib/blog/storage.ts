@@ -50,7 +50,7 @@ export async function appendGeneratedPost(
   }
 
   if (index.posts.some((p) => p.slug === post.slug)) {
-    post.slug = `${post.slug}-${dateKey.replace(/-/g, '')}`;
+    return index;
   }
 
   // Force re-run for the same day: drop any post already dated today

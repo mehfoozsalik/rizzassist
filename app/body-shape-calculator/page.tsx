@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: 'Body Shape Calculator for Men & Women | Free Body Figure Calculator | Rizz Assist',
+    title: 'Body Shape Calculator for Men & Women | Free Body Figure Calculator',
     description:
       'Free body shape calculator for men and women. Enter chest/bust, waist, and hip measurements to find your body figure, hourglass, pear, apple, rectangle, or inverted triangle, with style tips.',
     url: PAGE_URL,
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Body Shape Calculator for Men & Women | Free Body Figure Calculator | Rizz Assist',
+    title: 'Body Shape Calculator for Men & Women | Free Body Figure Calculator',
     description:
       'Free body shape calculator for men and women. Enter chest/bust, waist, and hip measurements to find your body figure, hourglass, pear, apple, rectangle, or inverted triangle, with style tips.',
     images: ['/twitter-image.png'],
@@ -225,7 +225,7 @@ export default function BodyShapeCalculatorPage() {
               <p className="mt-10 text-center text-sm text-gray-500 dark:text-white/40">
                 Want styling tips for every shape?{' '}
                 <Link
-                  href="/features/body-shape-calculator"
+                  href="/blog/body-shape-vs-body-type"
                   className="font-medium text-brand-600 underline hover:no-underline"
                 >
                   Read the body shape guide

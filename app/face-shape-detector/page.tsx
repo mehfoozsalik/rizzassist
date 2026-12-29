@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: 'Face Shape Detector: Free AI Face Shape Finder | Rizz Assist',
+    title: 'Face Shape Detector: Free AI Face Shape Finder',
     description:
       'Detect your face shape in seconds and get hairstyle, glasses, and personality-presence grooming tips. Runs privately in your browser.',
     url: PAGE_URL,

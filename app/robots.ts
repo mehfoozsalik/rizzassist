@@ -30,12 +30,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/profile'],
+        disallow: ['/api/', '/profile', '/report'],
       },
       ...aiAgents.map((userAgent) => ({
         userAgent,
         allow: '/',
-        disallow: ['/api/', '/profile'],
+        disallow: ['/api/', '/profile', '/report'],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

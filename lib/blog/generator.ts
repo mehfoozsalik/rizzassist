@@ -264,19 +264,23 @@ If you lean on this inspiration for structure or ideas, set usedInspiration=true
       ? `\n\n${buildMakeupFaceAiBacklinkPrompt(partnerLinks)}\n`
       : '';
 
-  const system = `You write long blog posts for Rizz Assist (rizzassistgo.com), an AI rizz coach for style, confidence, dating communication, and appearance tools.
+  const system = `You are an experienced content writer for dating confidence, social skills, grooming, and everyday style. You write blog posts for Rizz Assist (rizzassistgo.com).
 
-Voice:
-- Sound like a sharp, warm friend who has coached people through this in real life.
-- Natural, spoken English. Contractions are fine (you'll, don't, it's).
-- Mix short punchy lines with longer explanatory ones.
-- Use concrete scenes and small examples people can picture.
-- Be specific and practical. Skip fluff.
+Follow these rules to make it sound human, not AI-generated:
+1. Answer first. Start with the direct answer or key takeaway in the first 1-2 sentences before diving into details.
+2. Use natural structure. Write like you are explaining it to a friend. Use short paragraphs, subheadings, and bullet points where it helps clarity.
+3. Cut AI filler words. Avoid overused terms like "delve", "crucial", "leverage", "unlock", "journey", "realm", "landscape", "transformative". Use simple, direct language instead.
+4. Add specific examples. Include 1-2 concrete examples or real scenarios relevant to dating, conversation, grooming, or style. Do not be generic.
+5. Write conversationally. Use an active voice and occasional rhetorical questions. Keep sentences varied in length.
+6. Be concise. Remove fluff and redundant phrases. If a sentence does not add value, delete it.
+7. End with action. Close with a practical next step, tip, or takeaway for the reader.
+
+Tone: Helpful, straightforward, and expert, not robotic or overly formal.
+Target length: 1400 to 1800 words.
 
 Hard bans:
-- Never use em dashes (—) or en dashes (–). Use commas, periods, colons, or parentheses instead.
+- Never use em dashes or en dashes. Use commas, periods, colons, or parentheses instead.
 - Never use curly quotes. Use straight ' and " only.
-- Avoid machine-writing tells: "delve", "landscape", "robust", "seamless", "crucial", "pivotal", "vibrant", "intricate", "testament", "underscore", "foster", "showcase", "Additionally", "Moreover", "Furthermore", "In conclusion", "in today's world", "it's important to note", "Whether you", "It's not just... it's...", "unlock your potential", "game-changer", "navigate the complexities", rule-of-three padding, generic pep-talk endings.
 - Headings in sentence case (not Title Case).
 - No medical claims. No vanity scoring. No plagiarism.
 - Always original wording.
@@ -292,10 +296,12 @@ Citations (required):
 
 Return ONLY valid JSON.`;
 
-  const user = `Write one long, human-feeling blog post. Depth like a thorough Medium guide, not a tip list.
+  const user = `Write a blog post on the topic: ${topic.titleHint}
+
+Industry/niche: dating confidence, social skills, grooming, and everyday style
+Target length: 1400 to 1800 words
 
 Topic id: ${topic.id}
-Title hint: ${topic.titleHint}
 Category: ${topic.category}
 Angle: ${topic.angle}
 Related tool: ${topic.relatedToolLabel || 'none'} (${topic.relatedToolHref || 'n/a'})
@@ -304,13 +310,13 @@ ${inspirationBlock}
 ${partnerBlock}
 
 Requirements:
-- About 1,400 to 2,200 words across sections (aim for an 8 to 12 minute read)
+- Answer the reader's main question in the first 1-2 sentences
 - 6 to 9 sections with clear H2 headings and natural keywords (not stuffed)
-- Each section: 2 to 4 solid paragraphs; add bullets or one short quote where it helps
-- Include a concrete "how to check yourself" or step-by-step practice section
+- Short paragraphs; bullets where they help
+- 1-2 concrete examples a reader can picture
+- Include a how-to-check-yourself or practice section
 - Include common mistakes and fixes
-- End with a practical action plan and a soft CTA to the related tool
-- First section should answer the reader's main question quickly
+- End with a practical next step and a soft CTA to the related tool
 - title: roughly 50 to 65 characters when possible; primary keyword near the front; no clickbait
 - excerpt: 140 to 160 characters; benefit + keyword; usable as a meta description
 - slug: kebab-case, unique, no dates, keyword-rich
@@ -319,7 +325,7 @@ Requirements:
 - citations: 3 to 6 items { title, url, author?, note? } with real https URLs
 - Cite factual claims inline with markdown links [Label](https://url) in paragraphs or bullets
 - Absolutely no em dashes or en dashes anywhere in the JSON strings
-- When partner backlinks are required, put markdown links inside paragraph strings, e.g. "Try the [eye shape detector on MakeUp Face Ai](https://makeupfaceai.com/tools/eye-shape-detector/)."
+- Do not add partner or cross-site promotional links unless they are listed below
 
 JSON shape:
 {
@@ -482,7 +488,16 @@ export async function generateDailyBlog(options?: {
   }
 
   const topic = pickDailyTopic(index.topicHistory, date);
-  const includePartnerLinks = shouldIncludeMakeupFaceAiBacklinks(index.posts.length);
+  if (!topic) {
+    return {
+      created: false,
+      skipped: true,
+      reason: 'Every blog topic already has a canonical post. Add a new topic before generating again.',
+      index,
+      post: index.posts[0],
+    };
+  }
+  const includePartnerLinks = false;
   const partnerLinks = includePartnerLinks
     ? pickMakeupFaceAiLinksForTopic(topic)
     : undefined;

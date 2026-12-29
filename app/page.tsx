@@ -18,6 +18,7 @@ import {
   Scissors,
 } from "lucide-react";
 import { SITE_URL, SITE_NAME } from "@/lib/config";
+import { getAllPosts } from "@/lib/blog/posts";
 import { FAQS } from "@/lib/faq";
 import { FaqSchema } from "@/components/seo/SchemaMarkup";
 import { Navbar } from "@/components/layout/Navbar";
@@ -49,10 +50,10 @@ const ImageUploader = dynamic(
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Rizz Assist: AI Rizz Coach | Pickup Lines, Style Tips & Look Analysis",
+      "Rizz Assist: AI Pickup Lines, Style Tips & Photo Analysis",
   },
   description:
-    "Upload your photo and let Rizz Assist's AI analyze your look, suggest outfit upgrades, recommend shades, generate personalized pickup lines, and help you radiate confidence. Free. No login required.",
+    "Upload a photo to get personalized pickup lines, outfit notes, shade recommendations, and a Rizz Report. Free AI coach. No login. Photos never stored.",
   keywords: [
     "rizz assistant",
     "AI rizz coach",
@@ -214,7 +215,9 @@ const CAPABILITIES = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const posts = (await getAllPosts()).slice(0, 3);
+
   return (
     <>
       <FaqSchema items={FAQS} />
@@ -244,9 +247,9 @@ export default function HomePage() {
               {PERSONALITY_TOOLS.map((tool, i) => (
                 <Reveal key={tool.href} delay={i * 0.06}>
                   <article className="glass-card flex h-full flex-col rounded-2xl p-5">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
                       {tool.title}
-                    </p>
+                    </h3>
                     <p className="mt-2 flex-1 text-sm text-gray-500 dark:text-white/50">
                       {tool.text}
                     </p>
@@ -322,9 +325,9 @@ export default function HomePage() {
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">
+                    <h3 className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">
                       {cap.title}
-                    </p>
+                    </h3>
                     <p className="mt-1.5 flex-1 text-sm leading-relaxed text-gray-500 dark:text-white/50">
                       {cap.text}
                     </p>
@@ -382,9 +385,9 @@ export default function HomePage() {
                           aria-hidden="true"
                         />
                       </div>
-                      <p className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">
+                      <h3 className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">
                         {step.title}
-                      </p>
+                      </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-white/55">
                         {step.text}
                       </p>
@@ -400,6 +403,45 @@ export default function HomePage() {
                 className="font-medium text-brand-600 underline hover:no-underline"
               >
                 See exactly how your Rizz Report is built →
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="guides-heading"
+          className="border-t border-black/5 bg-gradient-to-b from-white to-cream-50 px-4 py-16 dark:border-white/5 dark:from-ink-800 dark:to-ink-900"
+        >
+          <div className="mx-auto max-w-5xl">
+            <h2
+              id="guides-heading"
+              className="text-center text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white"
+            >
+              Guides for lines, style, and confidence
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-gray-500 dark:text-white/50">
+              Short reads you can use the same day, then try the matching tool.
+            </p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {posts.map((post) => (
+                <article key={post.slug} className="glass-card flex h-full flex-col rounded-2xl p-5">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
+                    {post.category}
+                  </p>
+                  <h3 className="mt-2 text-base font-semibold text-gray-900 dark:text-white">
+                    <Link href={`/blog/${post.slug}`} className="hover:text-brand-600">
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm text-gray-500 dark:text-white/50">
+                    {post.excerpt}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-8 text-center">
+              <Link href="/blog" className="text-sm font-semibold text-brand-600 hover:underline">
+                Read all guides
               </Link>
             </p>
           </div>

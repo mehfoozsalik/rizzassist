@@ -75,6 +75,13 @@ const WORD_SWAPS: [RegExp, string][] = [
   [/\bsocial landscape\b/gi, 'social scene'],
   [/\bcommunication landscape\b/gi, 'communication habits'],
   [/\bevolving landscape\b/gi, 'changing field'],
+  [/\bdelve\b/gi, 'look'],
+  [/\bunlock\b/gi, 'get'],
+  [/\bjourney\b/gi, 'process'],
+  [/\brealm\b/gi, 'area'],
+  [/\blandscape\b/gi, 'scene'],
+  [/\btransformative\b/gi, 'useful'],
+  [/\bleverage\b/gi, 'use'],
 ];
 
 const PHRASE_SWAPS: [RegExp, string][] = [

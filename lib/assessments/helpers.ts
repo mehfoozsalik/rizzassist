@@ -17,7 +17,7 @@ export const SHARED_FAQS = [
   {
     question: 'How long does this assessment take?',
     answer:
-      'Most RizzAssist assessments take about 3-5 minutes. You answer one statement at a time and can go back if you change your mind.',
+      'Most Rizz Assist assessments take about 3-5 minutes. You answer one statement at a time and can go back if you change your mind.',
   },
   {
     question: 'Is this a clinical or medical test?',
@@ -40,3 +40,9 @@ export const SHARED_FAQS = [
       'No account is required. Results and progress can be saved locally on this device.',
   },
 ];
+
+export function withSharedFaqs(
+  unique: { question: string; answer: string }[]
+): { question: string; answer: string }[] {
+  return [...unique, ...SHARED_FAQS];
+}

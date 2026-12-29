@@ -1,24 +1,32 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Glasses, Scissors } from 'lucide-react';
-import { SITE_URL, SITE_NAME } from '@/lib/config';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { ToolGuide } from '@/components/seo/ToolGuide';
+import { pageMetadata } from '@/lib/seo/pageMetadata';
 
-const PAGE_URL = `${SITE_URL}/try-on`;
-
-export const metadata: Metadata = {
-  title: 'Style Try-On: Hairstyles & Glasses on Your Photo',
+export const metadata = pageMetadata({
+  title: 'Style Try-On: Hairstyles and Glasses on Your Photo',
   description:
-    'Free private try-on for hairstyles and glasses. Preview grooming looks on your selfie, on-device AI, no login. Built for personality improvement.',
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: 'Style Try-On | Rizz Assist',
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    type: 'website',
+    'Free private try-on for hairstyles and glasses. Preview grooming looks on your selfie with on-device AI. No login required.',
+  path: '/try-on',
+});
+
+const FAQS = [
+  {
+    question: 'What can I try on?',
+    answer: 'Hairstyle overlays and glasses frames on your own selfie.',
   },
-};
+  {
+    question: 'Do I need an account?',
+    answer: 'No. Open a tool, upload a photo, and preview. No login required.',
+  },
+  {
+    question: 'Should I use try-on or a detector first?',
+    answer:
+      'If you do not know your face shape, start with the face shape detector. Then use try-on to compare two or three looks.',
+  },
+];
 
 export default function TryOnHubPage() {
   return (
@@ -28,7 +36,7 @@ export default function TryOnHubPage() {
         <section className="bg-ink-900 px-4 py-14 text-center">
           <h1 className="text-3xl font-extrabold text-white sm:text-4xl">Style Try-On</h1>
           <p className="mx-auto mt-4 max-w-xl text-white/65">
-            Preview hairstyles and glasses on your own photo before you commit, private, free, and focused on how you present yourself.
+            Preview hairstyles and glasses on your own photo before you commit. Private, free, and focused on how you present yourself.
           </p>
         </section>
         <section className="bg-cream-50 px-4 py-14 dark:bg-ink-800">
@@ -61,6 +69,26 @@ export default function TryOnHubPage() {
             </Link>
           </div>
         </section>
+        <ToolGuide
+          heading="When to use a style try-on"
+          intro="Try-on is for comparison, not for a perfect render. Use it when you are stuck between a shorter cut and a longer one, or between round frames and square frames."
+          sections={[
+            {
+              title: 'A simple order',
+              body: 'Find your face shape, pick two options that contrast that shape, preview both, then take the better outline to a barber or optical shop.',
+            },
+            {
+              title: 'What try-on cannot do',
+              body: 'It will not copy your exact hair texture or a specific designer frame. Treat it as a silhouette check.',
+            },
+          ]}
+          faqs={FAQS}
+          links={[
+            { href: '/face-shape-detector', label: 'Face shape detector' },
+            { href: '/blog/glasses-for-face-shape', label: 'Glasses guide' },
+            { href: '/blog/face-shape-hairstyles', label: 'Hairstyle guide' },
+          ]}
+        />
       </main>
       <Footer />
     </>
